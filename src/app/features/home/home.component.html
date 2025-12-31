@@ -1,0 +1,57 @@
+<div class="container">
+    <h1>🎉 Oud & Nieuw Game Picker 🎉</h1>
+  
+    <div class="machine" [class.spinning]="isSpinning">
+      <div class="screen">
+        {{ displayGame }}
+      </div>
+    </div>
+  
+    <button
+      class="spin-button"
+      (click)="pickRandomGame()"
+      [disabled]="isSpinning || enabledGames.length === 0">
+      🎲 SPIN
+    </button>
+  
+    @if (enabledGames.length === 0) {
+      <p class="warning">⚠️ Selecteer minimaal 1 spel</p>
+    }
+  
+    @if (selectedGame) {
+      <div class="winner">
+        <div class="winner-inner">
+          <h2>{{ selectedGame }}</h2>
+        </div>
+      </div>
+    }
+  
+    <button class="toggle" (click)="toggleList()">
+      🎮 Beschikbare spellen
+      <span>{{ showList ? '▲' : '▼' }}</span>
+    </button>
+  
+    @if (showList) {
+      <div class="game-list">
+        @for (game of games; track game.name) {
+          <label>
+            <input type="checkbox" [(ngModel)]="game.enabled" />
+            <span>{{ game.name }}</span>
+          </label>
+        }
+      </div>
+    }
+  
+    @if (confetti.length > 0) {
+      <div class="confetti">
+        @for (piece of confetti; track $index) {
+          <span
+            [style.left.%]="piece.left"
+            [style.animationDuration.s]="piece.duration"
+            [style.backgroundColor]="piece.color">
+          </span>
+        }
+      </div>
+    }
+  </div>
+  
